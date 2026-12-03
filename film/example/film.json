@@ -1,0 +1,9 @@
+{
+  "title": "Blue and *Amber*",
+  "kind": "lesson",
+  "about": "a three-scene example film about how these films are made",
+  "kicker": "A lesson in two questions",
+  "scenes": 3,
+  "parts": [{ "from": 1, "tag": "Q1" }, { "from": 2, "tag": "Q2" }, { "from": 3 }],
+  "clock": { "prefix": "", "decimals": 0, "suffix": " of 25" }
+}

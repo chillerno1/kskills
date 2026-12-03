@@ -1,0 +1,63 @@
+<style>
+/* small pieces scenes use: the hint, the kicker above a line, the chip under the clock */
+#clockv i { font-size: 11px; letter-spacing: .1em; margin-left: .9em; }
+.hint { position: absolute; right: var(--gr); top: calc(var(--gt) + 54px); font-family: var(--mono); font-size: 10.5px; letter-spacing: .2em; text-transform: uppercase; color: var(--dim); text-shadow: 0 0 14px rgba(0,0,0,.9); pointer-events: none !important; }
+.hint::before { content: ""; display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--warm); margin-right: 10px; vertical-align: 1px; box-shadow: 0 0 10px var(--warm); animation: hintp 2s ease-in-out infinite; }
+@keyframes hintp { 50% { opacity: .25; } }
+#kick { margin: 0 0 14px; font-family: var(--mono); font-size: 10.5px; letter-spacing: .24em; text-transform: uppercase; color: var(--warm); text-shadow: 0 0 14px rgba(0,0,0,.95); }
+#kick::before { content: ""; display: inline-block; width: 22px; height: 1px; background: var(--warm); vertical-align: middle; margin-right: 12px; opacity: .75; }
+#text[data-pos="c"] #kick::after { content: ""; display: inline-block; width: 22px; height: 1px; background: var(--warm); vertical-align: middle; margin-left: 12px; opacity: .75; }
+#chip { margin-top: 10px; font-size: 10.5px; letter-spacing: .05em; color: var(--dim); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: calc(100vw - var(--gl) - var(--gr)); transition: opacity .8s ease; opacity: 0; }
+#chip b { font-weight: 500; color: var(--paper); }
+#chip b::before { content: ""; display: inline-block; width: 5px; height: 5px; background: var(--warm); margin-right: 8px; vertical-align: 1px; }
+#ticks i.gap { margin-left: clamp(7px, 1.5vw, 20px); }
+@media (orientation: portrait) and (max-width: 700px) { .hint { top: calc(var(--gt) + 82px); } #ticks { gap: clamp(3px, 1vw, 14px); } #kick { margin-bottom: 10px; } }
+</style>
+
+<canvas id="gl" tabindex="-1" aria-label="{{aria}}"></canvas>
+
+<div id="ui">
+  <div id="clock"><div id="clockv">{{clock0}}<i></i></div><div id="clockl"></div><div id="chip"><b></b><span></span></div></div>
+  <div id="tr">
+    <button id="bAuto" type="button" aria-label="Autoplay is on. Press to stop.">AUTO</button>
+    <button id="bSound" type="button" aria-label="Sound on or off"><svg viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path class="wave" d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.8 7.8 0 0 1 0 11"/><path class="cross" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button>
+    <button id="bHelp" type="button" aria-label="Show keys">?</button>
+  </div>
+  <div id="text" data-pos="bl"><div id="kick" hidden></div><h1 id="title"></h1><p id="small"></p></div>
+  <div id="layer"></div>
+  <div id="nav">
+    <button id="bBack" type="button" aria-label="Back" disabled>&#8592;</button>
+    <div id="ticks" aria-hidden="true"></div>
+    <button id="bNext" type="button" aria-label="Next"><span>next</span><b>&#8594;</b></button>
+  </div>
+  <div id="help" hidden>
+    <dl>
+      <dt>&#8594; / space / click</dt><dd>next</dd>
+      <dt>&#8592; / swipe right</dt><dd>back</dd>
+      <dt>A</dt><dd>play by itself</dd>
+      <dt>F</dt><dd>full screen</dd>
+      <dt>M</dt><dd>sound on or off</dd>
+      <dt>?</dt><dd>show or hide this</dd>
+    </dl>
+  </div>
+</div>
+
+<div id="loader">
+  <div class="box">
+    <div class="kick">{{kicker}}</div>
+    <h2>{{titleHtml}}</h2>
+    <div id="loading">
+      <div id="bar"><div id="barf"></div></div>
+      <div id="loadrow" style="margin-top:14px"><span id="loadstep">Starting</span><span id="loadpct">0%</span></div>
+    </div>
+    <p id="loadnote">Building {{scenes}} scenes in 3D, in your browser. Give it a few seconds.</p>
+    <div id="gate" hidden>
+      <button id="bPlay" type="button"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></svg>Play with sound</button>
+      <button id="bMute" type="button">Play without sound</button>
+    </div>
+  </div>
+</div>
+
+<script type="module">
+import * as THREE from 'https://cdnjs.cloudflare.com/ajax/libs/three.js/0.182.0/three.module.min.js';
+document.documentElement.classList.add('lit');

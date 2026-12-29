@@ -1,6 +1,7 @@
 ---
 name: film
 description: Make an interactive 3D explainer or lesson film as one self-contained HTML file (three.js, procedural, generative WebAudio score, one serif line per beat, autoplay plus click/space/arrows/swipe, interactive scenes). One sub-agent writes each scene from a shared brief; a build tool assembles them and a checker verifies every beat, input, link and transition. Use for /film <kind> <topic>, /film <topic>, "make an explainer film", "make a lesson film about X", or "turn this into an interactive 3D film".
+disable-model-invocation: true
 ---
 
 # /film [kind] <topic>

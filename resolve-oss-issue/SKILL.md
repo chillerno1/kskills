@@ -1,6 +1,7 @@
 ---
 name: resolve-oss-issue
 description: Resolve a GitHub issue in an open-source repo from start to finish, whether it reports a bug or asks for a feature. Check that it is not already reported or fixed, turn the issue's asks into an acceptance list, reproduce bugs in the real app, match features to the app's existing behaviour, test first, verify on the same surface, and open a PR. Use when the user describes a bug and asks to check whether it is a known issue, fix or implement a GitHub issue, "repro and resolve", or work an issue number in any repo, even if they don't say "OSS".
+disable-model-invocation: true
 ---
 
 # Resolve an OSS issue
